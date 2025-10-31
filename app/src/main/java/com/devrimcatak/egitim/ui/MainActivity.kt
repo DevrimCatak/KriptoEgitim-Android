@@ -132,6 +132,14 @@ class MainActivity : AppCompatActivity()  {
         textNo.setOnClickListener { dialog.dismiss() }
         textYes.setOnClickListener {
             SharedPreferencesHelper().clearValues(this)
+            val navController = findNavController(R.id.fragmentContainerView)
+            navController.navigate(
+                R.id.loginFragment,
+                null,
+                androidx.navigation.NavOptions.Builder()
+                    .setPopUpTo(R.id.splashScreenFragment, true)
+                    .build()
+            )
         }
         dialog.show()
         val window = dialog.window
